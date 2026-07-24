@@ -1,59 +1,103 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Daily Notes
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi jurnal pribadi dan pencatatan harian berbasis web yang modern, responsif, dan aman, dibangun menggunakan Laravel dan Tailwind CSS.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Daily Notes** adalah aplikasi berbasis web yang dirancang untuk membantu pengguna mendokumentasikan pengalaman, pemikiran, dan aktivitas harian mereka. Dengan antarmuka pengguna yang bersih dan intuitif, aplikasi ini memungkinkan pengguna mengelola catatan secara aman, melacak suasana hati (mood), mengelompokkan kategori entri, serta meninjau catatan masa lalu dengan mudah.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Autentikasi Aman**: Fitur bawaan untuk pendaftaran, masuk, pengaturan ulang kata sandi, serta pengelolaan profil pengguna yang didukung oleh Laravel Breeze.
+- **CRUD Catatan**: Membuat, membaca, memperbarui, dan menghapus catatan dengan mudah.
+- **Kategori & Pelacakan Suasana Hati (Mood)**: Mengelompokkan catatan ke dalam kategori tertentu (seperti Pribadi, Pekerjaan, dll.) serta mencatat suasana hati harian Anda (misalnya: 😄, 😐, 😢).
+- **Pencarian & Filter**: Mencari catatan secara instan berdasarkan judul atau isi kontennya.
+- **Statistik Dasbor**: Widget ringkas yang menampilkan total catatan yang telah ditulis dan catatan yang dibuat hari ini.
+- **Antarmuka Responsif**: Desain modern dan elegan menggunakan Tailwind CSS, yang sepenuhnya responsif di perangkat desktop maupun seluler.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## System Architecture
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Aplikasi ini mengikuti pola arsitektur Model-View-Controller (MVC):
 
-### Premium Partners
+- **Models**:
+  - `User`: Mengelola data autentikasi dan profil pengguna.
+  - `Note`: Representasi dari entri catatan harian. Terhubung dengan model `User` melalui relasi *one-to-many* (`User` memiliki banyak `Notes`).
+- **Views**: Dibuat menggunakan Laravel Blade templates, Tailwind CSS, dan Alpine.js.
+- **Controllers**:
+  - `NoteController`: Mengatur pembuatan, pengambilan, pembaruan, dan penghapusan catatan harian.
+  - `ProfileController`: Mengatur pengeditan profil dan penghapusan akun pengguna.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## Tech Stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Backend**: [Laravel](https://laravel.com/) (PHP)
+- **Frontend**: [Tailwind CSS](https://tailwindcss.com/), [Alpine.js](https://alpinejs.dev/)
+- **Build Tool**: [Vite](https://vite.dev/)
+- **Database**: MySQL / MariaDB (atau driver database lain yang didukung Laravel)
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Installation
 
-## Security Vulnerabilities
+Ikuti langkah-langkah di bawah ini untuk memasang proyek ini di komputer lokal Anda:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. **Klon Repositori**
+   ```bash
+   git clone <repository-url>
+   cd daily-notes
+   ```
 
-## License
+2. **Pasang Dependensi**
+   * Pasang paket Composer (PHP):
+     ```bash
+     composer install
+     ```
+   * Pasang paket NPM (JS/CSS):
+     ```bash
+     npm install
+     ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. **Konfigurasi Lingkungan (Environment)**
+   * Salin file `.env.example` dan ubah namanya menjadi `.env`:
+     ```bash
+     cp .env.example .env
+     ```
+   * Buat application key baru:
+     ```bash
+     php artisan key:generate
+     ```
+   * Atur konfigurasi database Anda di dalam file `.env`:
+     ```env
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=daily_notes
+     DB_USERNAME=root
+     DB_PASSWORD=
+     ```
+
+4. **Jalankan Migrasi Database**
+   Jalankan migrasi untuk membuat tabel-tabel database yang diperlukan:
+   ```bash
+   php artisan migrate
+   ```
+
+5. **Jalankan Aplikasi**
+   * Jalankan server lokal Laravel:
+     ```bash
+     php artisan serve
+     ```
+   * Jalankan Vite untuk kompilasi aset frontend:
+     ```bash
+     npm run dev
+     ```
+
+6. **Akses Aplikasi Web**
+   Buka peramban (browser) Anda dan akses alamat `http://127.0.0.1:8000`.

@@ -32,12 +32,29 @@
 
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-lg font-bold text-gray-800 font-sans">Catatan Terakhir</h2>
+                
                 <div class="flex space-x-2 items-center">
-                    <div class="relative">
-                        <input type="text" placeholder="Cari catatan..." class="bg-white border-2 border-indigo-100 rounded-lg px-4 py-2 pl-10 text-sm focus:outline-none focus:border-indigo-400">
-                        <span class="absolute left-3 top-2.5">🔍</span>
-                    </div>
-                    <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center">
+                    <form action="{{ route('dashboard') }}" method="GET" class="relative">
+                        <input type="text" 
+                            name="search" 
+                            value="{{ request('search') }}" 
+                            placeholder="Cari catatan..." 
+                            class="bg-white border-2 border-indigo-100 rounded-lg px-4 py-2 pl-10 text-sm focus:outline-none focus:border-indigo-400 w-64 transition shadow-sm">
+                        
+                        <button type="submit" class="absolute left-3 top-2.5 text-gray-400 hover:text-indigo-600">
+                            🔍
+                        </button>
+
+                        @if(request('search'))
+                            <div class="mb-4 text-left">
+                                <p class="text-sm text-gray-500 italic">
+                                    Menampilkan hasil pencarian untuk: <span class="font-bold text-indigo-600">"{{ request('search') }}"</span>
+                                </p>
+                            </div>
+                        @endif
+                    </form>
+
+                    <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center hover:bg-gray-300 transition">
                         Filter : Semua
                     </button>
                 </div>

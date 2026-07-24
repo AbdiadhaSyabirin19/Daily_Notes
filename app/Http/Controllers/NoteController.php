@@ -8,16 +8,27 @@ use Illuminate\Support\Facades\Auth;
 
 class NoteController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
-        // Kita buat pagination 4 item setiap page supaya muat dengan rekaan Figma
-        $notes = $user->notes()->latest()->paginate(4); 
-        
+        $search = $request->input('search'); // Mengambil input dari name="search"
+
+        $notes = $user->notes()
+            ->when($search, function ($query, $search) {
+                // Logika pencarian: cari di judul ATAU isi catatan
+                return $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('content', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(4)
+            ->withQueryString(); // Agar saat pindah halaman (pagination), hasil search tidak hilang
+
         $totalNotes = $user->notes()->count();
         $notesToday = $user->notes()->whereDate('created_at', now()->today())->count();
 
-        return view('dashboard', compact('notes', 'totalNotes', 'notesToday'));
+        return view('dashboard', compact('notes', 'totalNotes', 'notesToday', 'search'));
     }
 
     // 2. Menampilkan halaman form tambah catatan
