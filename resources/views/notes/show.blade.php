@@ -14,20 +14,22 @@
                 </div>
             </div>
 
-            <div class="bg-white p-12 rounded-2xl shadow-sm border border-indigo-100 min-h-[500px] relative">
-                <div class="text-center mb-10">
-                    <h1 class="text-2xl font-extrabold text-gray-800 uppercase tracking-widest mb-2">{{ $note->title }}</h1>
-                    <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">
-                        {{ \Carbon\Carbon::parse($note->date)->format('l, d F Y') }} | {{ $note->mood }} Happy
-                    </p>
-                    <hr class="mt-6 border-gray-100">
+            <div class="bg-white p-6 sm:p-12 rounded-2xl shadow-sm border border-indigo-100 min-h-[500px] flex flex-col justify-between">
+                <div>
+                    <div class="text-center mb-10">
+                        <h1 class="text-2xl font-extrabold text-gray-800 uppercase tracking-widest mb-2">{{ $note->title }}</h1>
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">
+                            {{ \Carbon\Carbon::parse($note->date)->format('l, d F Y') }} | {{ $note->mood }} Happy
+                        </p>
+                        <hr class="mt-6 border-gray-100">
+                    </div>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed whitespace-pre-line text-sm">
+                        {!! nl2br(e($note->content)) !!}
+                    </div>
                 </div>
 
-                <div class="prose max-w-none text-gray-700 leading-relaxed whitespace-pre-line text-sm">
-                    {!! nl2br(e($note->content)) !!}
-                </div>
-
-                <div class="absolute bottom-10 right-10 text-right">
+                <div class="mt-12 pt-6 border-t border-gray-100 text-right">
                     <p class="text-sm font-bold text-gray-800 uppercase tracking-widest">Tags: #{{ $note->category }}</p>
                 </div>
             </div>

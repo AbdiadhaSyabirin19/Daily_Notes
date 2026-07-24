@@ -5,7 +5,7 @@
             <h1 class="text-2xl font-bold text-gray-800 mb-2">Halo, {{ Auth::user()->name }}! 👋</h1>
             <p class="text-sm text-gray-500 mb-8">Selamat datang kembali di ruang ceritamu. Yuk, lanjutkan atau mulai catatan baru hari ini!</p>
 
-            <div class="grid grid-cols-2 gap-6 mb-8 max-w-lg mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8 max-w-lg mx-auto">
                 <div class="bg-white p-6 rounded-xl border-2 border-indigo-100 flex items-center space-x-4 shadow-sm">
                     <div class="bg-indigo-50 p-3 rounded-lg">
                          <span class="text-2xl">📋</span>
@@ -30,16 +30,16 @@
                 + Tambah Catatan Baru
             </a>
 
-            <div class="flex justify-between items-center mb-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                 <h2 class="text-lg font-bold text-gray-800 font-sans">Catatan Terakhir</h2>
                 
-                <div class="flex space-x-2 items-center">
-                    <form action="{{ route('dashboard') }}" method="GET" class="relative">
+                <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto items-stretch sm:items-center">
+                    <form action="{{ route('dashboard') }}" method="GET" class="relative w-full sm:w-auto">
                         <input type="text" 
                             name="search" 
                             value="{{ request('search') }}" 
                             placeholder="Cari catatan..." 
-                            class="bg-white border-2 border-indigo-100 rounded-lg px-4 py-2 pl-10 text-sm focus:outline-none focus:border-indigo-400 w-64 transition shadow-sm">
+                            class="bg-white border-2 border-indigo-100 rounded-lg px-4 py-2 pl-10 text-sm focus:outline-none focus:border-indigo-400 w-full sm:w-64 transition shadow-sm">
                         
                         <button type="submit" class="absolute left-3 top-2.5 text-gray-400 hover:text-indigo-600">
                             🔍
@@ -54,7 +54,7 @@
                         @endif
                     </form>
 
-                    <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center hover:bg-gray-300 transition">
+                    <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center justify-center hover:bg-gray-300 transition whitespace-nowrap">
                         Filter : Semua
                     </button>
                 </div>

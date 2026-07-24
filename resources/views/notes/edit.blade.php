@@ -5,7 +5,7 @@
                 < Kembali Ke Dashboard
             </a>
 
-            <div class="bg-white p-10 rounded-2xl shadow-sm border border-indigo-100">
+            <div class="bg-white p-6 sm:p-10 rounded-2xl shadow-sm border border-indigo-100">
                 <form action="{{ route('notes.update', $note) }}" method="POST">
                     @csrf @method('PUT')
                     
